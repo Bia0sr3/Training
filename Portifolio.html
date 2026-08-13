@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1</title>
+    <style>
+        body {
+            color: rgb(14, 14, 14);
+            font: normal 20pt arial;
+            background-color: antiquewhite;
+
+        }
+        h1{
+            color: rgb(12, 12, 12)
+        }
+        r1{
+            color: rgb(5, 5, 5);
+        }
+    </style>
+</head> 
+<body>
+    <h1>Calculadora de média</h1>
+    <p id="Resultado"</p>
+    <script>
+        var n1 = Number.parseInt(window.prompt("Digite sua nota na primeira prova?")) 
+        var n2 = Number.parseInt(window.prompt("Digite sua nota na segunda prova?"))
+        var n3 = n1+n2 
+        var n4 = n3/2
+        window.alert("O resultado é " +n4)
+        document.getElementById("Resultado").innerHTML = "A Média do aluno é " + n4
+        if (n4 >= 6) {
+    document.getElementById("Resultado").innerHTML += "<br>Aluno aprovado!";
+} else {
+    document.getElementById("Resultado").innerHTML += "<br>Aluno reprovado!";
+}
+    </script>
+</body>
+</html>
