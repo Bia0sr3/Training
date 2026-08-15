@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora de Média</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            min-height: 100vh; /*Fica sem o degrade natural, somente divide 2 cores*/
+
+            display: flex;/*Tira o container do canto da pagina*/
+            justify-content: center; /*Fica no meio da pagina mas ainda sim no canto*/
+            align-items: center;/*Fica no meio certo da pagina sem estar nos cantos*/
+        }
+
+        .container { /*Container é uma caixa que cria pra por informacoes dentro da pagina*/
+            background-color: white;
+
+            width: 350px; /*Largura da caixa*/
+
+            padding: 30px;/*Enchimento*/
+
+            border-radius: 20px; /*Arredonda, poe bordas*/
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+            text-align: center ;/*formatacao que deixa o texto centralizado, lateralizado ou justificado*/
+            /*Left,center, right or justify*/
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;/*Espaco vazio acima do elemento*/
+        }
+
+        .descricao {
+            color: #777;
+            margin-bottom: 25px;/*Nivel da borda*/
+            font-size: 16px;/*Tamanho da fonte*/
+        }
+
+        label {
+            display: block;
+
+            text-align: left;
+
+            margin-bottom: 5px;
+
+            color: #333;
+
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 12px;
+
+            margin-bottom: 15px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background-color: #667eea;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5568d9;
+        }
+
+        #resultado {
+            margin-top: 20px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 Média Escolar</h1>
+
+        <p class="descricao">
+            Digite suas duas notas para descobrir sua média.
+        </p>
+
+        <label for="nota1">Primeira nota</label>
+
+        <input
+            type="number"
+            id="nota1"
+            placeholder="Ex: 8"
+            min="0"
+            max="10"
+        >
+
+        <label for="nota2">Segunda nota</label>
+
+        <input
+            type="number"
+            id="nota2"
+            placeholder="Ex: 7"
+            min="0"
+            max="10"
+        >
+
+        <button onclick="calcularMedia()">
+            Calcular média
+        </button>
+
+        <p id="resultado"></p>
+
+    </div>
+
+
+    <script>
+
+        function calcularMedia() {
+
+            var n1 = Number(document.getElementById("nota1").value);
+
+            var n2 = Number(document.getElementById("nota2").value);
+
+            var media = (n1 + n2) / 2;
+
+
+            if (media >= 6) {
+
+                document.getElementById("resultado").innerHTML =
+                    "Média: " + media.toFixed(1) +
+                    "<br>✅ Aluno aprovado!";
+
+            } else {
+
+                document.getElementById("resultado").innerHTML =
+                    "Média: " + media.toFixed(1) +
+                    "<br>❌ Aluno reprovado!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
